@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelly's Footwear | Profit Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #17365D;
+    --gold: #B89A4B;
+    --background: #F5F5F3;
+    --green: #168457;
+    --red: #C0392B;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 24px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+}
+
+.logo {
+    font-size: 34px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.brand {
+    color: #E6C980;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.subtitle {
+    color: #758293;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.045);
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border: 1.5px solid #DCE2E9;
+    border-radius: 12px;
+    font-size: 17px;
+    background: #F9FAFC;
+    color: var(--navy);
+    outline: none;
+    min-width: 0;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+    background: white;
+    box-shadow: 0 0 0 3px #B89A4B20;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.reset {
+    background: white;
+    border: 1px solid #DCE2E9;
+    color: var(--navy);
+}
+
+.reset:hover {
+    background: #E8EDF3;
+}
+
+.discounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.discount {
+    color: var(--navy);
+    background: #EDF1F6;
+    padding: 13px 4px;
+}
+
+.discount:hover,
+.discount.active {
+    background: var(--navy);
+    color: white;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.results {
+    background: var(--navy);
+    color: white;
+}
+
+.result-label {
+    color: #E6C980;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.profit {
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 750;
+    letter-spacing: -2px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    background: #FFFFFF18;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #FFFFFF20;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+.result-row span {
+    color: #D2DDEA;
+}
+
+.result-row strong {
+    text-align: right;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.total {
+    background: #FFFFFF0D;
+    border: 1px solid #FFFFFF18;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.total-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #E6C980;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.chart {
+    height: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    background: #FFFFFF15;
+    margin: 8px 0 14px;
+}
+
+.chart div {
+    transition: width 0.3s ease;
+}
+
+#costBar {
+    background: #91AED0;
+}
+
+#profitBar {
+    background: #E6C980;
+}
+
+#gstBar {
+    background: white;
+}
+
+.legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.comparison {
+    margin-top: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+th {
+    text-align: right;
+    padding: 15px 10px;
+    color: #748194;
+    font-size: 12px;
+    background: #F5F7FA;
+}
+
+td {
+    text-align: right;
+    padding: 14px 10px;
+    border-bottom: 1px solid #EDF0F3;
+}
+
+th:first-child,
+td:first-child {
+    text-align: left;
+}
+
+tr.selected {
+    background: #F8F3E7;
+}
+
+.positive {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.negative {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.apply {
+    color: var(--navy);
+    background: #EDF1F6;
+    padding: 9px 15px;
+}
+
+.apply:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.insight {
+    background: #F8F3E7;
+    border-left: 4px solid var(--gold);
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 20px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.warning {
+    background: #FDEDEC;
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.margin-card {
+    margin-top: 20px;
+}
+
+.target-result {
+    background: #EDF3FA;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.target-price {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.primary {
+    background: var(--navy);
+    color: white;
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.primary:hover {
+    background: #244D7D;
+}
+
+.primary:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #788495;
+}
+
+footer {
+    padding: 30px 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #8490A0;
+    line-height: 1.8;
+}
+
+.example {
+    font-size: 12px;
+    color: #947329;
+    margin-bottom: 15px;
+}
+
+@media(max-width: 750px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .profit {
+        font-size: 43px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    td, th {
+        padding: 12px 8px;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Kelly's</div>
+    <div class="brand">FOOTWEAR</div>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <div>
+            <h1>Profit Calculator</h1>
+            <div class="subtitle">New Zealand • NZD • 15% GST</div>
+        </div>
+        <button class="reset" onclick="resetCalculator()">
+            Reset
+        </button>
+    </div>
+
+    <div class="grid">
+
+        <section class="card">
+
+            <h2>Product Details</h2>
+
+            <div class="example" id="example">
+                Example figures loaded
+            </div>
+
+            <div class="field">
+                <label for="product">Product Name (optional)</label>
+                <input type="text" id="product"
+                placeholder="e.g. ASICS GEL-KAYANO 32">
+            </div>
+
+            <div class="field">
+                <label for="cost">Wholesale Cost Per Pair ($)</label>
+                <input type="number" id="cost"
+                value="110" min="0" step="0.01"
+                inputmode="decimal">
+            </div>
+
+            <div class="field">
+                <label for="gstType">Wholesale GST</label>
+                <select id="gstType">
+                    <option value="excl">Excluding GST</option>
+                    <option value="incl">Including GST</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="rrp">RRP Including GST ($)</label>
+                <input type="number" id="rrp"
+                value="320" min="0.01" step="0.01"
+                inputmode="decimal">
+            </div>
+
+            <div class="field">
+                <label for="price">Kelly's Selling Price ($)</label>
+                <input type="number" id="price"
+                value="160" min="0" step="0.01"
+                inputmode="decimal">
+            </div>
+
+            <label>Quick Discounts Off RRP</label>
+
+            <div class="discounts">
+                <button class="discount" data-rate="0"
+                onclick="discount(0)">RRP</button>
+
+                <button class="discount" data-rate="10"
+                onclick="discount(10)">10%</button>
+
+                <button class="discount" data-rate="15"
+                onclick="discount(15)">15%</button>
+
+                <button class="discount" data-rate="20"
+                onclick="discount(20)">20%</button>
+
+                <button class="discount" data-rate="25"
+                onclick="discount(25)">25%</button>
+
+                <button class="discount" data-rate="30"
+                onclick="discount(30)">30%</button>
+
+                <button class="discount" data-rate="40"
+                onclick="discount(40)">40%</button>
+
+                <button class="discount" data-rate="50"
+                onclick="discount(50)">50%</button>
+            </div>
+
+            <div class="two-columns">
+
+                <div class="field">
+                    <label for="extras">Extra Costs ($)</label>
+                    <input type="number" id="extras"
+                    value="0" min="0" step="0.01"
+                    inputmode="decimal">
+                </div>
+
+                <div class="field">
+                    <label for="quantity">Pairs Sold</label>
+                    <input type="number" id="quantity"
+                    value="1" min="1" step="1"
+                    inputmode="numeric">
+                </div>
+
+            </div>
+
+            <div class="note">
+                Extra costs are per pair, excluding GST.
+                Include shipping, packaging and payment fees.
+            </div>
+
+        </section>
+
+        <section class="card results" aria-live="polite">
+
+            <div class="result-label" id="profitLabel">
+                Profit Per Pair
+            </div>
+
+            <div class="profit" id="profit">$0.00</div>
+
+            <div class="status" id="status">
+                Calculating...
+            </div>
+
+            <div class="chart">
+                <div id="costBar"></div>
+                <div id="profitBar"></div>
+                <div id="gstBar"></div>
+            </div>
+
+            <div class="legend">
+                <span>
+                    <i class="dot" style="background:#91AED0"></i>
+                    Costs
+                </span>
+                <span>
+                    <i class="dot" style="background:#E6C980"></i>
+                    Profit
+                </span>
+                <span>
+                    <i class="dot" style="background:white"></i>
+                    GST
+                </span>
+            </div>
+
+            <div class="result-row">
+                <span>Profit Margin</span>
+                <strong id="margin">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Markup</span>
+                <strong id="markup">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Discount Off RRP</span>
+                <strong id="discountPercent">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Customer Savings</span>
+                <strong id="savings">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>GST in Selling Price</span>
+                <strong id="gst">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Revenue Excluding GST</span>
+                <strong id="netRevenue">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Total Cost Per Pair Excl. GST</span>
+                <strong id="totalCost">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Break-Even Price Incl. GST</span>
+                <strong id="breakEven">—</strong>
+            </div>
+
+            <div class="result-row">
+                <span>Total Sales Incl. GST</span>
+                <strong id="totalSales">—</strong>
+            </div>
+
+            <div class="total">
+                <div class="result-label" id="totalLabel">
+                    Total Profit
+                </div>
+                <div class="total-value" id="totalProfit">
+                    $0.00
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="insight" id="insight"></div>
+
+    <section class="card comparison">
+
+        <h2>Discount Simulator</h2>
+
+        <p class="note">
+            See exactly how different discounts affect your profit.
+            All discounts are calculated from RRP.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Discount</th>
+                        <th>Selling Price</th>
+                        <th>Profit / Pair</th>
+                        <th>Margin</th>
+                        <th>Total Profit</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="comparisonTable"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="card margin-card">
+
+        <h2>Target Profit Margin</h2>
+
+        <p class="note">
+            Enter the profit margin you want to achieve and
+            calculate the minimum selling price.
+        </p>
+
+        <div class="field">
+            <label for="target">Desired Profit Margin (%)</label>
+            <input type="number" id="target"
+            value="40" min="0" max="99.99"
+            step="0.01" inputmode="decimal">
+        </div>
+
+        <div class="target-result">
+            <div>Required selling price including GST</div>
+
+            <div class="target-price" id="requiredPrice">
+                —
+            </div>
+
+            <div id="targetInfo" class="note"></div>
+
+            <button class="primary" id="applyTarget"
+            onclick="applyTargetPrice()">
+                Use This Selling Price
+            </button>
+        </div>
+
+    </section>
+
+    <footer>
+        Kelly's Footwear • Palmerston North<br>
+        Calculations stay on your device.<br>
+        Profit estimates exclude overheads and income tax.<br>
+        Totals use unrounded calculations.
+    </footer>
+
+</main>
+
+<script>
+const GST = 1.15;
+
+const $ = id => document.getElementById(id);
+
+let targetPrice = null;
+
+function money(value) {
+    if (!Number.isFinite(value)) return "—";
+
+    if (Math.abs(value) < 0.005) value = 0;
+
+    return new Intl.NumberFormat("en-NZ", {
+        style: "currency",
+        currency: "NZD"
+    }).format(value);
+}
+
+function percentage(value) {
+    return Number.isFinite(value)
+        ? value.toFixed(2) + "%"
+        : "—";
+}
+
+function roundUp(value) {
+    return Math.ceil(value * 100 - 0.0000001) / 100;
+}
+
+function discountedPrice(rrp, rate) {
+    return Math.round(
+        rrp * (100 - rate) + 0.0000001
+    ) / 100;
+}
+
+function discount(rate) {
+    const rrp = $("rrp").valueAsNumber;
+
+    if (!Number.isFinite(rrp) || rrp <= 0) return;
+
+    $("price").value = discountedPrice(rrp, rate).toFixed(2);
+
+    $("example").hidden = true;
+
+    calculate();
+}
+
+function clearResults() {
+    const fields = [
+        "profit", "margin", "markup",
+        "discountPercent", "savings",
+        "gst", "netRevenue", "totalCost",
+        "breakEven", "totalSales", "totalProfit",
+        "requiredPrice"
+    ];
+
+    fields.forEach(id => $(id).textContent = "—");
+
+    $("profitLabel").textContent = "Profit Per Pair";
+    $("totalLabel").textContent = "Total Profit";
+    $("status").textContent = "Enter valid amounts";
+    $("comparisonTable").innerHTML = "";
+    $("targetInfo").textContent = "";
+    $("applyTarget").disabled = true;
+
+    $("insight").className = "insight";
+    $("insight").textContent =
+        "Enter your wholesale cost, RRP and selling price.";
+
+    ["costBar", "profitBar", "gstBar"].forEach(id => {
+        $(id).style.width = "0%";
+    });
+
+    document.querySelectorAll(".discount").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    targetPrice = null;
+}
+
+function calculate() {
+    const required = [
+        "cost", "rrp", "price", "extras", "quantity"
+    ];
+
+    const invalid = required.some(id => {
+        const field = $(id);
+
+        return !Number.isFinite(field.valueAsNumber)
+            || !field.checkValidity()
+            || field.valueAsNumber > 99999999;
+    });
+
+    if (invalid) {
+        clearResults();
+        return;
+    }
+
+    const wholesale = $("cost").valueAsNumber;
+    const rrp = $("rrp").valueAsNumber;
+    const price = $("price").valueAsNumber;
+    const extras = $("extras").valueAsNumber;
+    const quantity = $("quantity").valueAsNumber;
+
+    const cost = $("gstType").value === "incl"
+        ? wholesale / GST
+        : wholesale;
+
+    const totalCost = cost + extras;
+    const netRevenue = price / GST;
+    const gst = price - netRevenue;
+    const profit = netRevenue - totalCost;
+
+    const margin = netRevenue > 0
+        ? profit / netRevenue * 100
+        : NaN;
+
+    const markup = totalCost > 0
+        ? profit / totalCost * 100
+        : NaN;
+
+    const savings = rrp - price;
+    const discountRate = savings / rrp * 100;
+    const breakEven = roundUp(totalCost * GST);
+
+    const loss = profit < -0.000001;
+
+    $("profit").textContent = money(profit);
+    $("margin").textContent = percentage(margin);
+    $("markup").textContent = percentage(markup);
+
+    $("discountPercent").textContent =
+        percentage(discountRate);
+
+    $("savings").textContent = money(savings);
+    $("gst").textContent = money(gst);
+    $("netRevenue").textContent = money(netRevenue);
+    $("totalCost").textContent = money(totalCost);
+    $("breakEven").textContent = money(breakEven);
+    $("totalSales").textContent = money(price * quantity);
+    $("totalProfit").textContent = money(profit * quantity);
+
+    $("totalLabel").textContent =
+        "Total " + (loss ? "Loss" : "Profit") +
+        " • " + quantity +
+        (quantity === 1 ? " Pair" : " Pairs");
+
+    $("profitLabel").textContent =
+        loss ? "Loss Per Pair" : "Profit Per Pair";
+
+    $("profit").style.color =
+        loss ? "#FF9B9B" : "#FFFFFF";
+
+    $("totalProfit").style.color =
+        loss ? "#FF9B9B" : "#E6C980";
+
+    if (loss) {
+        $("status").textContent = "Selling at a loss";
+        $("status").style.background = "#C0392B";
+
+    } else if (Math.abs(profit) < 0.000001) {
+        $("status").textContent = "Breaking even";
+        $("status").style.background = "#B89A4B";
+
+    } else {
+        $("status").textContent = "Profitable";
+        $("status").style.background = "#167950";
+    }
+
+    if (price > 0 && !loss) {
+        $("costBar").style.width =
+            (totalCost / price * 100) + "%";
+
+        $("profitBar").style.width =
+            (Math.max(0, profit) / price * 100) + "%";
+
+        $("gstBar").style.width =
+            (gst / price * 100) + "%";
+
+    } else {
+        $("costBar").style.width = "0%";
+        $("profitBar").style.width = "0%";
+        $("gstBar").style.width = "0%";
+    }
+
+    document.querySelectorAll(".discount").forEach(btn => {
+        const rate = Number(btn.dataset.rate);
+
+        btn.classList.toggle(
+            "active",
+            discountedPrice(rrp, rate) === price
+        );
+    });
+
+    const maxDiscount =
+        (1 - breakEven / rrp) * 100;
+
+    if (loss) {
+        $("insight").className = "insight warning";
+
+        $("insight").textContent =
+            "WARNING — You are losing " +
+            money(Math.abs(profit)) +
+            " per pair. Increase the selling price to " +
+            money(breakEven) +
+            " to cover your entered costs.";
+
+    } else if (maxDiscount < 0) {
+        $("insight").className = "insight warning";
+
+        $("insight").textContent =
+            "Your break-even price is above RRP.";
+
+    } else {
+        $("insight").className = "insight";
+
+        $("insight").textContent =
+            "Maximum discount before making a loss is " +
+            (Math.floor(maxDiscount * 100 + 0.000001) / 100)
+            .toFixed(2) +
+            "% off RRP. Your minimum selling price is " +
+            money(breakEven) + ".";
+    }
+
+    buildComparison(rrp, totalCost, quantity, price);
+    calculateTarget(totalCost, rrp);
+}
+
+function buildComparison(rrp, cost, quantity, currentPrice) {
+    const rates = [
+        0, 5, 10, 15, 20, 25, 30,
+        35, 40, 45, 50, 55, 60, 70
+    ];
+
+    let html = "";
+
+    rates.forEach(rate => {
+        const price = discountedPrice(rrp, rate);
+        const net = price / GST;
+        const profit = net - cost;
+
+        const margin = net > 0
+            ? profit / net * 100
+            : NaN;
+
+        const colour = profit < -0.000001
+            ? "negative"
+            : "positive";
+
+        const selected = price === currentPrice
+            ? "selected"
+            : "";
+
+        html += `
+            <tr class="${selected}">
+                <td>
+                    <strong>
+                        ${rate === 0 ? "RRP" : rate + "%"}
+                    </strong>
+                </td>
+
+                <td>${money(price)}</td>
+
+                <td class="${colour}">
+                    ${money(profit)}
+                </td>
+
+                <td>${percentage(margin)}</td>
+
+                <td class="${colour}">
+                    ${money(profit * quantity)}
+                </td>
+
+                <td>
+                    <button class="apply"
+                    onclick="discount(${rate})">
+                        Apply
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+
+    $("comparisonTable").innerHTML = html;
+}
+
+function calculateTarget(cost, rrp) {
+    const target = $("target").valueAsNumber;
+
+    if (
+        !Number.isFinite(target) ||
+        !$("target").checkValidity() ||
+        target < 0 ||
+        target >= 100 ||
+        cost <= 0
+    ) {
+        $("requiredPrice").textContent = "—";
+
+        $("targetInfo").textContent =
+            "Enter a positive cost and a margin below 100%.";
+
+        $("applyTarget").disabled = true;
+        targetPrice = null;
+        return;
+    }
+
+    targetPrice = roundUp(
+        cost / (1 - target / 100) * GST
+    );
+
+    $("requiredPrice").textContent = money(targetPrice);
+
+    const difference = rrp - targetPrice;
+
+    if (difference >= 0) {
+        $("targetInfo").textContent =
+            money(difference) +
+            " below RRP while achieving your target margin.";
+    } else {
+        $("targetInfo").textContent =
+            money(Math.abs(difference)) +
+            " above RRP to achieve your target margin.";
+    }
+
+    $("applyTarget").disabled = false;
+}
+
+function applyTargetPrice() {
+    if (targetPrice === null) return;
+
+    $("price").value = targetPrice.toFixed(2);
+
+    $("example").hidden = true;
+
+    calculate();
+
+    $("price").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function resetCalculator() {
+    $("product").value = "";
+    $("cost").value = "";
+    $("rrp").value = "";
+    $("price").value = "";
+    $("extras").value = "0";
+    $("quantity").value = "1";
+    $("target").value = "40";
+    $("gstType").value = "excl";
+    $("example").hidden = true;
+
+    calculate();
+    $("cost").focus();
+}
+
+document.querySelectorAll("input, select").forEach(field => {
+    field.addEventListener("input", () => {
+        $("example").hidden = true;
+        calculate();
+    });
+});
+
+calculate();
+</script>
+
+</body>
+</html>
