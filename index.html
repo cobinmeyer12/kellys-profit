@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelly's Footwear | Profit Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #17365D;
+    --gold: #B89A4B;
+    --background: #F5F5F3;
+    --green: #168457;
+    --red: #C0392B;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 24px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+}
+
+.logo {
+    font-size: 34px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.brand {
+    color: #E6C980;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.subtitle {
+    color: #758293;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.045);
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border: 1.5px solid #DCE2E9;
+    border-radius: 12px;
+    font-size: 17px;
+    background: #F9FAFC;
+    color: var(--navy);
+    outline: none;
+    min-width: 0;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+    background: white;
+    box-shadow: 0 0 0 3px #B89A4B20;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.reset {
+    background: white;
+    border: 1px solid #DCE2E9;
+    color: var(--navy);
+}
+
+.reset:hover {
+    background: #E8EDF3;
+}
+
+.discounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.discount {
+    color: var(--navy);
+    background: #EDF1
